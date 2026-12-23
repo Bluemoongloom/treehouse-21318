@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><link rel="icon" href="data:,"><title>树屋漫游 · 21318</title>
+<style>
+:root{--fg:#fffef4;--bg:rgba(16,43,39,.89);--sun:#ffda54;--line:#ffffff30;--shadow:0 4px 18px #0a1c2330;--font:'Microsoft Yahei UI','PingFang SC',sans-serif}*{box-sizing:border-box}body{margin:0;overflow:hidden;touch-action:none;user-select:none;background:#c7e6ec;font:14px var(--font);color:var(--fg)}canvas{position:fixed;inset:0;outline:none;cursor:grab}canvas:active{cursor:grabbing}button{border:0;color:inherit;background:none;font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap;transition:background .17s,color .16s}button:hover,button[aria-pressed=true]{color:var(--sun);background:#ffffff13}button:focus-visible{outline:2px solid var(--sun)}[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75;flex:none}
+header,footer{position:fixed;display:flex;justify-content:space-between;align-items:flex-start;left:2vw;right:2vw;pointer-events:none}header{top:3vh}footer{bottom:2.35vh;align-items:flex-end}.glass{pointer-events:auto;border:1px solid var(--line);background:var(--bg);border-radius:17px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+#brand{height:59px;gap:13px;padding:0 16px;text-align:left}#brand svg:first-child{height:36px;width:36px;stroke:none}#location{font-size:17px;font-weight:700;letter-spacing:.09em}small{font-size:10px;font-weight:600;letter-spacing:.16em;color:#ceedde;display:block;line-height:1.6}#brand svg:last-child{width:15px;opacity:.8}
+.tools{display:flex;gap:2px;padding:5px}.tools button{height:39px;border-radius:12px;padding:0 11px;font-weight:500;font-size:13px}.tools .icon{width:40px;padding:0}.tools i{width:1px;background:var(--line);margin:8px 3px}#season svg{color:#a4e987}#season[aria-pressed=true] svg{color:var(--sun)}
+#dot{width:6px;height:6px;position:fixed;left:50%;top:50%;background:#fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #14232b85;pointer-events:none}
+#event,#notice{position:fixed;left:50%;transform:translateX(-50%);border-radius:15px}#event{bottom:17vh;padding:10px 18px;background:var(--sun);color:#213a31;font-weight:700;gap:12px;box-shadow:var(--shadow)}
+#notice{top:13%;padding:10px 19px;pointer-events:none;opacity:0;transition:opacity .17s;white-space:nowrap}#notice.on{opacity:1}
+.guide{display:flex;align-items:center;gap:13px;font-size:12px;padding:9px 14px;border-radius:14px;pointer-events:none}.guide span,#menu p{display:flex;align-items:center;gap:7px}.guide svg{width:17px;height:17px}.guide .lock,.playing .guide .free,.orbit .guide,.orbit #dot,.orbit #go,.playing #go,#cut,.overview,.touch{display:none}.playing .guide .lock,.orbit #cut,.orbit .overview{display:flex}kbd{display:inline-flex;align-items:center;justify-content:center;height:24px;border:1px solid #ffffff5e;border-bottom-width:2px;font:600 12px 'Segoe UI',sans-serif;min-width:23px;border-radius:6px;padding:0 6px;color:inherit;letter-spacing:.05em}#event kbd{border-color:#213a3180}
+#go{background:var(--sun);font-weight:600;color:#17342e;height:46px;padding:0 16px;border-radius:14px}#go:hover{background:#ffe990}
+#menu{position:fixed;inset:0;display:grid;place-items:center;background:#0a251f59;backdrop-filter:blur(6px)}article{width:min(441px,93vw);max-height:90vh;overflow:auto;padding:24px;border-radius:26px!important}h1{font-size:25px;margin:0;letter-spacing:.07em}#back{float:right;font-size:22px;padding:4px 8px}#menu p{font-size:13px;line-height:1.73;margin:10px 0;color:#e1f2e9}#list{margin:19px 0;display:grid;grid-template-columns:1fr 1fr;gap:9px}#list button{justify-content:flex-start;background:#ffffff12;height:47px;padding:0 12px;border-radius:11px;gap:12px}#list button:hover{background:#ffffff26}#list kbd{color:var(--sun)}#loading{position:fixed;z-index:9;inset:0;display:grid;place-content:center;color:#234338;letter-spacing:.13em;background:#d9eadb;font-size:16px}#lens{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 0 39vmin,#071412bd 41vmin,#050c0b 42vmin)}.hide header,.hide footer,.hide #dot,.hide #event,.hide #notice{display:none!important}
+@media(max-width:790px){.tools span,#full,.tools i,.guide span:nth-child(n+3),#brand svg:last-child{display:none}.tools button{width:37px!important;padding:0;height:35px}#brand{height:47px;padding:0 10px;gap:7px}#brand svg:first-child{width:27px}#location{font-size:14px}small{font-size:9px}.guide{gap:8px;padding:9px;font-size:11px}#go{height:42px;padding:0 12px;font-size:12px}header{top:12px}#notice{top:21%}}
+@media(pointer:coarse){.guide,#go{display:none}.touch{display:flex;align-items:center;gap:10px;padding:11px;font-size:12px}.orbit .touch{display:none}.orbit .overview{display:flex}#touchUp{padding:9px 15px}.touch svg{color:var(--sun)}}
+@media(min-width:791px) and (pointer:fine){
+ footer{justify-content:center;bottom:3vh}.guide{font-size:12px;gap:12px;padding:9px 12px}
+ #go{position:fixed;top:calc(3vh + 70px);left:2vw;font-size:12px;height:36px;border-radius:12px;padding:0 13px}
+ #go svg{width:16px}
+ }
+ @media(max-width:790px){#go{position:fixed;top:70px;left:2vw;height:34px;font-size:12px}footer{justify-content:center}}
+ @media(max-width:540px){.guide span:nth-child(n+2){display:none}.tools{gap:0}.tools button{width:31px!important}#brand{max-width:48vw}#brand svg:first-child{width:22px}#location{font-size:12px}#event{bottom:22vh}}
+ body:has(#lens:not([hidden])) #event{bottom:8vh}
+ body:has(#lens:not([hidden])) footer{display:none}
+ </style></head><body>
+<div id="loading">正在搭建树屋…</div>
+<div id="lens" hidden></div>
+<header>
+<button id="brand" class="glass" title="选择位置（M）"><svg viewBox="0 0 40 40"><path fill="#f1a927" d="M2 15 20 22 38 15V29L20 37 2 29Z"/><path fill="#d4791b" d="M20 22 38 15V29L20 37Z"/><path fill="#ffdd59" d="M2 15 20 7 38 15 20 24Z"/><g fill="#e2a022"><ellipse cx="20" cy="11" rx="4" ry="2.6"/><ellipse cx="11" cy="15" rx="4" ry="2.6"/><ellipse cx="29" cy="15" rx="4" ry="2.6"/><ellipse cx="20" cy="19" rx="4" ry="2.6"/></g><g fill="#fff08a"><ellipse cx="20" cy="8" rx="4" ry="2.4"/><ellipse cx="11" cy="12" rx="4" ry="2.4"/><ellipse cx="29" cy="12" rx="4" ry="2.4"/><ellipse cx="20" cy="16" rx="4" ry="2.4"/></g></svg><div><small>树屋 · 21318</small><div id="location">林间入口</div></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="glass tools">
+<button id="season" title="更换树叶（T）" aria-label="更换树叶" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 3c-3 3-12 0-15 7-2 6 3 12 10 9 7-3 5-12 5-16ZM3 21l12-11M9 15v-4"/></svg><span id="seasonName">换成秋叶</span></button>
+<button id="orbit" title="切换全景（V）" aria-label="全景" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><span id="orbitLabel">整树预览</span></button>
+<button id="cut" title="移除树冠和屋顶（B）" aria-label="俯看内饰" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5"/></svg><span>俯看内饰</span></button>
+<i></i><button class="icon" id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button class="icon" id="help" title="地点与操作（M）" aria-label="地点与操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.82c-1 .38-1 1-1 2.18m0 2.5v.5"/></svg></button></div>
+</header>
+<div id="dot"></div><div class="glass" id="notice"></div>
+<button id="event" hidden><kbd>E</kbd><span id="eventName"></span></button>
+<footer>
+<div class="guide glass"><span><kbd>WASD</kbd>移动</span><span class="free"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>点击或拖动环顾</span><span class="lock"><kbd>Esc</kbd>释放鼠标</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>地点</span></div>
+<div class="guide overview glass">拖动旋转 · 滚轮缩放 · V 返回人仔</div>
+<div class="glass touch">左侧移动 · 右侧环顾</div><button id="touchUp" class="glass touch">跳跃</button>
+<button class="glass" id="go">去弯梯起点<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</footer>
+<section id="menu" hidden><article class="glass"><button id="back" aria-label="关闭">×</button><h1>树屋漫游</h1><p>选择地点，或按数字键直接前往。</p><div id="list"></div>
+<p>按 WASD 移动，按住 Shift 奔跑，空格跳跃。点击画面锁定鼠标，Esc 释放。也可以拖动画面或用方向键环顾。</p>
+<p>靠近弯梯、秋千、吊篮或望远镜时按 E 互动。三间小屋的门会自动打开。</p><p>T 换季　V 全景　B 掀开屋顶（全景下）<br>H 隐藏界面　R 返回入口　M 地点菜单</p>
+<small>参照 LEGO® Ideas 21318 制作的非官方漫游模型</small>
+</article></section><script>/*CORE*/</script><script>/*WORLD*/</script></body></html>
