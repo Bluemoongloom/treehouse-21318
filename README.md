@@ -1,12 +1,16 @@
 # 树屋漫游 · 21318
 
+**[▶ 在线游玩树屋漫游](https://bluemoongloom.github.io/treehouse-21318/)** · 无需下载或登录，用支持 WebGL 的浏览器打开即可。
+
 以 [LEGO Ideas 21318 树屋](https://www.lego.com/en-us/product/tree-house-21318) 为灵感的非官方第一人称漫游。站在人仔的高度，从林间小路走上弯梯，穿过木桥，探索主卧、浴室和儿童房。
 
-![第一人称视角下的树屋、秋千和弯梯](images/Treehouse-View.png)
+[![第一人称视角下的树屋、秋千和弯梯，点击进入游戏](images/Treehouse-View.png)](https://bluemoongloom.github.io/treehouse-21318/)
 
 ## 开始游玩
 
-打开仓库里的 [index.html](index.html)，点击 **Download raw file** 下载文件，再用支持 WebGL 的 Chrome 或 Edge 打开。所有运行资源已内嵌，离线也能游玩。
+**在线游玩**　打开 [树屋网站](https://bluemoongloom.github.io/treehouse-21318/)，点击画面后用鼠标环顾，按 **WASD** 移动。按 **Esc** 释放鼠标。
+
+**离线游玩**　打开 [index.html](index.html)，点击 **Download raw file** 下载文件，再用 Chrome 或 Edge 打开。所有运行资源都已内嵌。
 
 第一次玩可以按 **2** 前往弯梯起点，再按 **E** 自动上楼。主卧的门会在靠近时打开。想看远处的热气球，可以按 **6** 到观星露台，再按 **E** 使用望远镜。
 
@@ -39,6 +43,8 @@
 ```sh
 python build.py
 ```
+
+网站由 GitHub Pages 从 `main` 分支根目录发布。修改源码后，请重新打包并将生成的 `index.html` 一起提交到 `main`，网站会自动更新。
 
 | 文件 | 内容 |
 | --- | --- |
